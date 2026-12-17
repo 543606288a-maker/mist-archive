@@ -2,7 +2,7 @@
 
 《鸿蒙高级应用开发工程师认证》期末大作业，选题**主题一：迷雾档案——校园线索推理与多结局探索 App**。项目为**独立完成**，使用 HarmonyOS ArkTS / ArkUI 开发，单 `entry` 模块，包名 `com.mistarchive.app`。
 
-> GitHub 仓库地址：`<待推送后填写>`　｜　GitHub 账号：`<待填写>`　｜　学号/姓名：`<待填写>`
+> GitHub 仓库地址：https://github.com/543606288a-maker/mist-archive　｜　GitHub 账号：`543606288a-maker`　｜　学号/姓名：`20230313210 罗诚`
 
 ## 一、功能
 
@@ -60,7 +60,7 @@ mist-archive/
 ├─ docs/
 │  ├─ 软件需求说明书.md
 │  ├─ diagrams/                             # 架构图、玩法流程图（svg + png）
-│  └─ 鸿蒙高级应用开发工程师认证-学号-姓名-期末大作业报告.docx
+│  └─ 鸿蒙高级应用开发工程师认证-20230313210-罗诚-期末大作业报告.docx
 └─ tools/
    ├─ run-tests.js                          # Node 校验执行 Hypium 用例
    ├─ test-results.txt                      # 29/29 通过的原始输出
@@ -123,7 +123,7 @@ cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
 
 ## 六、截图与录屏
 
-本机当前没有安装模拟器镜像，也没有连接 HarmonyOS 真机，`hdc list targets` 为空，因此**真实运行截图与录屏需在模拟器/真机运行后补拍**。待补充清单如下（建议放入 `docs/screenshots/` 并在本节插入）：
+已在 DevEco Studio Previewer 中打开 `entry : /pages/Index` 并验证主要交互流程（标题页 → 序厅调查 → 与沈砚老师对话 → 进度更新与热点解锁）。Previewer 不支持完整的 Preferences 落盘与杀进程恢复验证；本机当前没有安装模拟器镜像，也没有连接 HarmonyOS 真机，`hdc list targets` 为空，因此**真实运行截图与录屏仍需在模拟器/真机运行后补拍**。待补充清单如下（建议放入 `docs/screenshots/` 并在本节插入）：
 
 | 文件名建议 | 内容 |
 | --- | --- |
@@ -151,35 +151,25 @@ cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
 
 | 提交 | 说明 |
 | --- | --- |
-| `3d11a35` | chore: 初始化鸿蒙工程骨架与模块资源 |
-| `4daf300` | feat(model,data): 建立推理业务数据模型与《迷雾档案》剧情内容 |
-| `6ac35e8` | feat(engine): 实现线索推理引擎与多结局判定规则 |
-| `02f2242` | feat(persistence): 实现存档编解码校验与 Preferences 持久化 |
-| `66fcd5b` | feat(ui): 实现调查、线索板、推理验证、终局判断与结局视图 |
-| `cf77098` | feat(app): 组装主入口状态编排、自动存档与动画反馈 |
-| `c6e73b2` | test: 新增 29 条自动化测试与本地校验脚本 |
-| 后续 docs 提交 | docs: 软件需求说明书、README、架构图、个人报告 |
+| `d568e5a` | chore: 初始化鸿蒙工程骨架与模块资源 |
+| `f6f2225` | feat(model,data): 建立推理业务数据模型与《迷雾档案》剧情内容 |
+| `5230cd4` | feat(engine): 实现线索推理引擎与多结局判定规则 |
+| `c2367a3` | feat(persistence): 实现存档编解码校验与 Preferences 持久化 |
+| `fc3f038` | feat(ui): 实现调查、线索板、推理验证、终局判断与结局视图 |
+| `0d464c2` | feat(app): 组装主入口状态编排、自动存档与动画反馈 |
+| `691c2bc` | test: 新增 29 条自动化测试与本地校验脚本 |
+| `82a4fe0` | docs: 补充需求说明书、README、架构图、测试用例报告与个人报告 |
 
-### 推送到 GitHub 前
+### 仓库信息
 
-本地仓库已初始化并完成提交，但尚未推送。提交前请把 Git 作者改为本人 GitHub 账号与邮箱，再推送（如果在推送前改了作者信息，commit hash 会变化，可运行 `tools/build_report.py` 重新生成报告以同步引用）：
-
-```powershell
-cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
-git config user.name "<你的 GitHub 用户名>"
-git config user.email "<你的 GitHub 邮箱>"
-# 可选：将已有提交作者改为本人（会改写全部 commit hash）
-# git rebase --root --exec "git commit --amend --reset-author --no-edit"
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git branch -M main
-git push -u origin main
-```
-
-推送后请把 `README.md` 第一行的仓库链接、GitHub 账号、学号姓名和报告封面的占位信息替换为真实信息。
+- GitHub 仓库：<https://github.com/543606288a-maker/mist-archive>
+- GitHub 账号：`543606288a-maker`
+- 默认分支：`main`
+- 提交身份：`罗诚 <320995415+543606288a-maker@users.noreply.github.com>`（GitHub 账号对应的 noreply 邮箱，提交可归属到本人账号）
+- 个人报告：`docs/鸿蒙高级应用开发工程师认证-20230313210-罗诚-期末大作业报告.docx`
 
 ## 八、已知限制
 
-1. 无模拟器/真机环境，未产出真实运行截图与录屏，未做真机签名与安装验证；仅验证 `assembleHap` 构建成功与纯逻辑层测试通过。
+1. 无模拟器/真机环境，未产出真实运行截图与录屏，未做真机签名与安装验证；已验证 `assembleHap` 构建成功、DevEco Studio Previewer 主要交互流程与纯逻辑层测试通过。Previewer 不覆盖 Preferences 平台落盘与杀进程恢复。
 2. 29 条自动化测试由 Node 校验器执行，未在设备上运行 Hypium；`PreferencesSaveStore` 与 ArkUI 页面未纳入自动化覆盖。
-3. 仓库本地提交作者为占位身份 `Mist Archive <mistarchive@users.noreply.github.com>`，需按上节改为本人账号后推送。
-4. 应用未接入网络、云同步、多存档槽位与 AI 剧情生成，符合课程“不要求在线服务器”的范围。
+3. 应用未接入网络、云同步、多存档槽位与 AI 剧情生成，符合课程“不要求在线服务器”的范围。
