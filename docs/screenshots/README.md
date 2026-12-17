@@ -1,16 +1,27 @@
-# 运行截图与录屏（待补拍）
+# 运行截图与录屏
 
-本目录用于存放真机或模拟器上的真实运行截图与录屏。当前开发机没有模拟器镜像和连接设备，尚未产出真实运行截图；请按根目录 `README.md` 第六节的清单补拍后放入本目录，并在 README 中插入引用。
+本目录保存《迷雾档案》在 DevEco Studio 5.0.13.230 Previewer 中实际运行的截图（手机内屏区域裁剪，370×700 PNG）与交互演示录屏。截图未修改内容，已按流程插入个人报告第 6 节；由于本机没有安装模拟器镜像，也没有连接 HarmonyOS 真机，这些结果仅覆盖 Previewer 的界面与交互，不代表设备端 Preferences 落盘或杀进程恢复已经验证。
 
-建议文件：
+| 文件 | 内容 |
+| --- | --- |
+| `01-title.png` | 标题页 |
+| `02-event-intro.png` | “开始调查”后自动弹出的沈砚老师委托事件（上半部） |
+| `03-event-choices.png` | 事件上滑后的两个分支选项 |
+| `04-investigate-list.png` | 序厅调查现场列表（阶段 2/5、进度 15%） |
+| `05-clue-toast.png` | 调查展柜后获得线索的提示浮层 |
+| `06-tape-evidence.png` | 钟楼顶层播音室旧录音机中的磁带检视 |
+| `07-clue-board.png` | 线索板收集至 6/6 |
+| `08-deduction-pass.png` | 推理页第一条推理链验证通过（1/3） |
+| `09-final-judgment.png` | 终局页已选择嫌疑人沈砚、动机与两项关键物证 |
+| `10-ending-truth.png` | 真相结局“雾散见真章”（S 级） |
+| `11-ending-stats.png` | 结局统计与“重新调查 / 返回标题”入口 |
+| `12-title-saved.png` | 返回标题页后从存档恢复的已结案入口（线索 6/6、推理链 3/3） |
+| `13-confirm-submit.png` | 提交最终判断前的确认弹窗 |
+| `14-investigate-top.png` | 序厅顶部调查进度页（进度 45%） |
+| `demo-run.mp4` | 约 60 秒 Previewer 交互演示录屏（节选，由 Previewer 窗口截图逐帧采集合成，约 1.6 fps） |
 
-- `01-home.png`：标题页
-- `02-investigate-hall.png`：序厅调查现场
-- `03-event-sheet.png`：事件底部弹层
-- `04-clue-board.png`：线索板与详情联动
-- `05-deduction.png`：推理验证反馈
-- `06-final-judgment.png`：终局判断与确认弹窗
-- `07-ending-truth.png`：结局一“雾散见真章”
-- `08-ending-mist.png`：结局二“雾锁钟楼”
-- `09-restore-after-kill.png`：杀进程重开后恢复
-- `demo.mp4` 或网盘链接：完整操作录屏
+## 验证范围与限制
+
+- 已完整手动通关一次：标题页 → 开场委托事件 → 序厅调查 → 地下闭架区 → 钟楼顶层播音室 → 线索板 6/6 → 三条推理链 3/3 → 终局判断 → 真相结局“雾散见真章”（S 级）。
+- 在同一 Previewer 进程内返回标题页时，界面可以恢复已结案存档；但 Previewer 刷新或重新加载后存档丢失并回到全新标题页，因此该恢复依赖进程内存储。
+- 设备端 `Preferences` 真实落盘与 `force-stop` 后重启恢复尚未验证，需要在模拟器或真机上补测；演示录屏为约 60 秒节选，未覆盖完整通关流程，完整推理验证画面见 `08-deduction-pass.png`。

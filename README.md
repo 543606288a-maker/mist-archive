@@ -123,27 +123,20 @@ cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
 
 ## 六、截图与录屏
 
-已在 DevEco Studio Previewer 中打开 `entry : /pages/Index` 并验证主要交互流程（标题页 → 序厅调查 → 与沈砚老师对话 → 进度更新与热点解锁）。Previewer 不支持完整的 Preferences 落盘与杀进程恢复验证；本机当前没有安装模拟器镜像，也没有连接 HarmonyOS 真机，`hdc list targets` 为空，因此**真实运行截图与录屏仍需在模拟器/真机运行后补拍**。待补充清单如下（建议放入 `docs/screenshots/` 并在本节插入）：
+已在 DevEco Studio 5.0.13.230 的 Previewer 中打开 `entry : /pages/Index`，并手动完整通关一次：标题页 → 开始调查（自动弹出沈砚老师委托事件）→ 序厅调查 → 旧图书馆地下闭架区 → 钟楼顶层播音室 → 线索板 6/6 → 三条推理链 3/3 → 终局判断 → 真相结局“雾散见真章”（S 级），再返回标题页观察同进程存档恢复。
 
-| 文件名建议 | 内容 |
+真实运行截图与约 60 秒交互演示录屏已保存到 [`docs/screenshots/`](docs/screenshots/)，并已插入个人报告第 6 节的“运行效果”和“数据恢复与集成”部分。主要文件如下：
+
+| 文件 | 内容 |
 | --- | --- |
-| `01-home.png` | 标题页（含“继续调查/开始调查”与玩法说明） |
-| `02-investigate-hall.png` | 序厅调查现场（进度条、状态标签、热点列表、手记） |
-| `03-event-sheet.png` | 事件底部弹层与选项 |
-| `04-clue-board.png` | 线索板卡片与详情联动 |
-| `05-deduction.png` | 推理验证通过/失败反馈 |
-| `06-final-judgment.png` | 终局判断选择与确认弹窗 |
-| `07-ending-truth.png` | 结局一“雾散见真章” |
-| `08-ending-mist.png` | 结局二“雾锁钟楼”（含打草惊蛇毁证） |
-| `09-restore-after-kill.png` | 杀进程重开后恢复进度/事件弹层 |
-| `demo.mp4`（或网盘链接） | 2–3 分钟完整操作录屏：开始调查 → 搜证 → 推理 → 终局 → 结局 → 重开恢复 |
+| `docs/screenshots/01-title.png` ～ `14-investigate-top.png` | Previewer 运行截图（370×700 手机区域原始裁剪），覆盖标题页、事件弹层与分支选项、调查现场、线索提示、线索板 6/6、推理验证通过、终局判断与确认弹窗、真相结局、结局统计、返回标题后的存档入口等画面；完整清单见 [`docs/screenshots/README.md`](docs/screenshots/README.md) |
+| `docs/screenshots/demo-run.mp4` | 约 60 秒 Previewer 交互演示录屏（节选）：由 Previewer 窗口截图逐帧采集合成（约 1.6 fps，1280×800 H.264），覆盖标题页、开场事件、取证、线索板与推理页，未覆盖完整通关流程 |
 
-补拍步骤：
+验证边界与限制：
 
-1. 启动模拟器或连接真机，运行应用。
-2. 按上表顺序操作并截图；录屏可用 DevEco Studio 的 `Screen Recorder` 或 `hdc shell screenrecord`。
-3. 验证持久化：调查到一半（可停留在事件弹层）后用最近任务划掉应用或执行 `hdc shell aa force-stop com.mistarchive.app`，重新打开，确认恢复进度。
-4. 将图片/视频放入 `docs/screenshots/`，在 README 本节用 `![说明](docs/screenshots/xxx.png)` 插入，并提交到 Git。
+- Previewer 只能验证界面与交互，不支持完整的 Preferences 平台落盘与杀进程恢复。
+- 实测在同一 Previewer 进程内返回标题页时，界面可以恢复已结案存档；但刷新或重新加载 Previewer 后存档丢失并回到全新标题页，该恢复依赖进程内存储。
+- 本机当前没有安装模拟器镜像，也没有连接 HarmonyOS 真机，`hdc list targets` 为空；设备端 `Preferences` 真实落盘、`hdc shell aa force-stop com.mistarchive.app` 后重启恢复以及真机签名安装仍需在模拟器/真机上补测。
 
 ## 七、Git 提交记录
 
@@ -159,6 +152,8 @@ cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
 | `0d464c2` | feat(app): 组装主入口状态编排、自动存档与动画反馈 |
 | `691c2bc` | test: 新增 29 条自动化测试与本地校验脚本 |
 | `82a4fe0` | docs: 补充需求说明书、README、架构图、测试用例报告与个人报告 |
+| `e299a65` | docs: 填写真实学号姓名与 GitHub 仓库信息并更新个人报告 |
+| `3db5e45` | docs: 按模板重写个人报告并补充交互与存档验证记录 |
 
 ### 仓库信息
 
@@ -170,6 +165,6 @@ cd C:\Users\x\Doubao\chats\2026-12-17\new-chat-1\mist-archive
 
 ## 八、已知限制
 
-1. 无模拟器/真机环境，未产出真实运行截图与录屏，未做真机签名与安装验证；已验证 `assembleHap` 构建成功、DevEco Studio Previewer 主要交互流程与纯逻辑层测试通过。Previewer 不覆盖 Preferences 平台落盘与杀进程恢复。
+1. 无模拟器/真机环境，未做真机签名与安装验证；已产出 DevEco Studio Previewer 运行截图与约 60 秒交互演示录屏，并已验证 `assembleHap` 构建成功、Previewer 完整手动通关流程与纯逻辑层测试通过。Previewer 不覆盖 Preferences 平台真实落盘与杀进程恢复：同进程返回标题页可恢复已结案存档，但刷新/重新加载 Previewer 后存档丢失；设备端持久化仍需在模拟器或真机补测。
 2. 29 条自动化测试由 Node 校验器执行，未在设备上运行 Hypium；`PreferencesSaveStore` 与 ArkUI 页面未纳入自动化覆盖。
 3. 应用未接入网络、云同步、多存档槽位与 AI 剧情生成，符合课程“不要求在线服务器”的范围。
