@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "SimHei", sans-serif; fill: #1F2328; }
+      .title { font-size: 27px; font-weight: bold; }
+      .sub { font-size: 15px; fill: #57606A; }
+      .col-title { font-size: 17px; font-weight: bold; }
+      .node { font-size: 13px; fill: #30363D; }
+      .tag { font-size: 12px; fill: #57606A; }
+      .out { font-size: 14px; font-weight: bold; }
+      .arrow { stroke: #57606A; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .warn { stroke: #B5472A; stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrowWarn); }
+      .ok { stroke: #2E7D4F; stroke-width: 2; fill: none; marker-end: url(#arrowOk); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#57606A"/></marker>
+    <marker id="arrowWarn" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#B5472A"/></marker>
+    <marker id="arrowOk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#2E7D4F"/></marker>
+  </defs>
+  <rect width="1480" height="900" fill="#FFFFFF"/>
+  <text x="60" y="52" class="title">核心玩法流程与状态依赖</text>
+  <text x="60" y="80" class="sub">场景解锁、线索获取、推理链顺序与双结局触发条件（对应 data/GameContent.ets 与 engine/CaseEngine.ets）</text>
+
+  <!-- 序厅 -->
+  <rect x="40" y="106" width="440" height="352" rx="16" fill="#F3F7FC" stroke="#9FBDDB" stroke-width="1.5"/>
+  <text x="60" y="138" class="col-title">场景一 校史馆序厅（hall）</text>
+  <text x="60" y="160" class="tag">起始解锁 · 接受委托后开启搜证</text>
+  <rect x="60" y="176" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#4C7FB3"/><text x="76" y="203" class="node">hall_intro 接受委托 → 解锁序厅热点</text>
+  <rect x="60" y="230" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#4C7FB3"/><text x="76" y="257" class="node">hall_box 展柜锁扣 → 获得 clue_box</text>
+  <rect x="60" y="284" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#4C7FB3"/><text x="76" y="311" class="node">hall_sign 签到簿残页 → 获得 clue_sign</text>
+  <rect x="60" y="338" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#4C7FB3"/><text x="76" y="365" class="node">hall_linwan 询问林晚 → lin_trust / +警觉</text>
+  <rect x="60" y="392" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#4C7FB3"/><text x="76" y="419" class="node">hall_shen 试探沈砚 → +1 警觉 ｜ hall_prize 线索</text>
+
+  <!-- 地下闭架区 -->
+  <rect x="520" y="106" width="440" height="352" rx="16" fill="#F3FAF5" stroke="#A5D0B4" stroke-width="1.5"/>
+  <text x="540" y="138" class="col-title">场景二 旧图书馆地下闭架区（basement）</text>
+  <text x="540" y="160" class="tag">由序厅搜证进度解锁，需钥匙/登记线索推进</text>
+  <rect x="540" y="176" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#3E8E5A"/><text x="556" y="203" class="node">base_chen 询问陈伯 → 获得调查帮助</text>
+  <rect x="540" y="230" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#3E8E5A"/><text x="556" y="257" class="node">base_keycabinet 钥匙柜 → 获得 clue_key（条件组合）</text>
+  <rect x="540" y="284" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#3E8E5A"/><text x="556" y="311" class="node">base_archive 调阅登记 → 获得 clue_gate / clue_photo</text>
+  <rect x="540" y="338" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#3E8E5A"/><text x="556" y="365" class="node">base_zhou 询问周启 → zhou_ally / zhou_hostile</text>
+  <rect x="540" y="392" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785"/><text x="556" y="419" class="node">zhou_truth 后续对话 → 承诺/施压（可重复访问）</text>
+
+  <!-- 钟楼 -->
+  <rect x="1000" y="106" width="440" height="352" rx="16" fill="#FBF6EE" stroke="#DFC08D" stroke-width="1.5"/>
+  <text x="1020" y="138" class="col-title">场景三 钟楼顶层播音室（belltower）</text>
+  <text x="1020" y="160" class="tag">需先解锁场景并取得周启信任（zhou_ally）</text>
+  <rect x="1020" y="176" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#C99A3C"/><text x="1036" y="203" class="node">bell_entry 进入播音室 → 解锁录音机热点</text>
+  <rect x="1020" y="230" width="400" height="60" rx="10" fill="#FFFFFF" stroke="#C99A3C"/><text x="1036" y="255" class="node">bell_tape 检查旧磁带 → 获得 clue_tape</text><text x="1036" y="275" class="tag">maxAlert = 1：警觉值 ≥ 2 时现场被毁，磁带不可得</text>
+  <rect x="1020" y="304" width="400" height="44" rx="10" fill="#FFFFFF" stroke="#C99A3C"/><text x="1036" y="331" class="node">bell_log 播音记录 → 补全时间线</text>
+  <rect x="1020" y="362" width="400" height="72" rx="10" fill="#FFF3F0" stroke="#B5472A"/><text x="1036" y="388" class="node">林晚调解条件：lin_trust + zhou_hostile</text><text x="1036" y="410" class="tag">调解成功后清除敌对并写入 zhou_ally，可重新取得磁带</text>
+
+  <!-- 推理链 -->
+  <rect x="40" y="500" width="660" height="180" rx="16" fill="#F5F0FB" stroke="#C9B5E4" stroke-width="1.5"/>
+  <text x="60" y="532" class="col-title">推理链（必须按顺序验证，线索集合需完全匹配）</text>
+  <rect x="60" y="552" width="190" height="96" rx="12" fill="#FFFFFF" stroke="#7C5BB0"/>
+  <text x="76" y="578" class="node">① ded_fake 伪造现场</text><text x="76" y="600" class="tag">clue_box + clue_key</text><text x="76" y="622" class="tag">无前置</text>
+  <rect x="275" y="552" width="190" height="96" rx="12" fill="#FFFFFF" stroke="#7C5BB0"/>
+  <text x="291" y="578" class="node">② ded_witness 目击证词</text><text x="291" y="600" class="tag">clue_sign + clue_tape</text><text x="291" y="622" class="tag">前置：ded_fake</text>
+  <rect x="490" y="552" width="190" height="96" rx="12" fill="#FFFFFF" stroke="#7C5BB0"/>
+  <text x="506" y="578" class="node">③ ded_motive 送修动机</text><text x="506" y="600" class="tag">clue_photo + clue_gate</text><text x="506" y="622" class="tag">前置：ded_witness</text>
+  <line x1="250" y1="600" x2="275" y2="600" class="arrow"/>
+  <line x1="465" y1="600" x2="490" y2="600" class="arrow"/>
+
+  <!-- 终局 -->
+  <rect x="740" y="500" width="330" height="180" rx="16" fill="#EEF4FB" stroke="#9FBDDB" stroke-width="1.5"/>
+  <text x="760" y="532" class="col-title">终局判断（至少 3 条线索）</text>
+  <text x="760" y="560" class="node">① 指认对象：沈砚（shen）</text>
+  <text x="760" y="586" class="node">② 事件性质：私自送修（repair）</text>
+  <text x="760" y="612" class="node">③ 关键物证（最多 2 份）：</text>
+  <text x="760" y="636" class="node">clue_box + clue_tape</text>
+  <text x="760" y="660" class="tag">四项条件全部满足才进入真相结局</text>
+
+  <!-- 结局 -->
+  <rect x="1110" y="500" width="330" height="180" rx="16" fill="#F3FAF5" stroke="#2E7D4F" stroke-width="1.8"/>
+  <text x="1130" y="532" class="out">结局一「雾散见真章」</text>
+  <text x="1130" y="558" class="node">对象、性质、物证与推理链全部满足</text>
+  <text x="1130" y="584" class="tag">ending_truth</text>
+  <rect x="1110" y="700" width="330" height="150" rx="16" fill="#FDF1EC" stroke="#B5472A" stroke-width="1.8"/>
+  <text x="1130" y="732" class="out">结局二「雾锁钟楼」</text>
+  <text x="1130" y="758" class="node">任一条件不满足即触发，记录分支原因：</text>
+  <text x="1130" y="782" class="tag">指认错误 / 性质误判 / 推理链未闭合</text>
+  <text x="1130" y="804" class="tag">（含打草惊蛇毁证）/ 关键物证不足</text>
+  <text x="1130" y="830" class="tag">ending_mist</text>
+
+  <!-- 关键箭头 -->
+  <line x1="480" y1="230" x2="520" y2="230" class="arrow"/>
+  <text x="480" y="220" class="tag">搜证解锁</text>
+  <line x1="960" y1="230" x2="1000" y2="230" class="arrow"/>
+  <text x="962" y="214" class="tag">zhou_ally</text>
+  <path d="M 1220 278 L 1220 292" class="warn"/>
+  <path d="M 372 458 L 372 476 L 360 476 L 360 552" class="arrow"/>
+  <path d="M 700 600 L 740 600" class="arrow"/>
+  <path d="M 1070 600 L 1110 600" class="ok"/>
+  <text x="1070" y="590" class="tag">全部满足</text>
+  <path d="M 1070 650 L 1090 650 L 1090 760 L 1110 760" class="warn"/>
+  <text x="1010" y="742" class="tag">任一不满足</text>
+  <path d="M 1220 290 L 1220 472 L 1455 472 L 1455 760 L 1440 760" class="warn"/>
+  <text x="1000" y="464" class="tag">警觉 ≥ 2 时磁带被毁 → 无法验证 ded_witness → 只能进入结局二</text>
+</svg>

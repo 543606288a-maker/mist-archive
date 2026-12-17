@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1040" viewBox="0 0 1480 1040">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "SimHei", sans-serif; fill: #1F2328; }
+      .title { font-size: 27px; font-weight: bold; }
+      .sub { font-size: 15px; fill: #57606A; }
+      .layer-label { font-size: 15px; font-weight: bold; fill: #57606A; }
+      .box-title { font-size: 16px; font-weight: bold; }
+      .box-text { font-size: 13px; fill: #30363D; }
+      .small { font-size: 12px; fill: #57606A; }
+      .arrow { stroke: #57606A; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .arrow-bi { stroke: #57606A; stroke-width: 2; fill: none; marker-end: url(#arrow); marker-start: url(#arrowStart); }
+      .dash { stroke: #8C5A00; stroke-width: 1.6; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrowWarn); }
+      .band { rx: 16; ry: 16; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#57606A"/>
+    </marker>
+    <marker id="arrowStart" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#57606A"/>
+    </marker>
+    <marker id="arrowWarn" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#8C5A00"/>
+    </marker>
+  </defs>
+
+  <rect width="1480" height="1040" fill="#FFFFFF"/>
+  <text x="60" y="52" class="title">迷雾档案 App 系统整体架构</text>
+  <text x="60" y="80" class="sub">HarmonyOS ArkTS/ArkUI 单模块（entry）分层架构 ｜ 独立完成：图中全部模块均由本人设计与实现</text>
+
+  <!-- 表现层 -->
+  <rect x="40" y="104" width="1400" height="196" rx="16" fill="#EEF4FB" stroke="#B6CCE4" stroke-width="1.5"/>
+  <text x="60" y="132" class="layer-label">表现层（ArkUI）</text>
+  <rect x="60" y="146" width="330" height="134" rx="12" fill="#FFFFFF" stroke="#4C7FB3" stroke-width="1.6"/>
+  <text x="78" y="174" class="box-title">pages/Index.ets（总控与状态编排）</text>
+  <text x="78" y="198" class="box-text">@State 屏幕/页签/进度/快照/弹层状态</text>
+  <text x="78" y="220" class="box-text">bootstrap 读档 → 恢复 activeEventId</text>
+  <text x="78" y="242" class="box-text">每次行动后 persistNow 自动存档</text>
+  <text x="78" y="264" class="box-text">AlertDialog 重开确认、底部自绘导航</text>
+
+  <rect x="410" y="146" width="560" height="134" rx="12" fill="#FFFFFF" stroke="#4C7FB3" stroke-width="1.6"/>
+  <text x="428" y="174" class="box-title">views/ 五个业务视图</text>
+  <text x="428" y="198" class="box-text">HomeView 标题与存档摘要 ｜ InvestigateView 场景/热点/进度条</text>
+  <text x="428" y="220" class="box-text">ClueBoardView 线索板（@Observed + @ObjectLink 联动详情）</text>
+  <text x="428" y="242" class="box-text">DeductionView 推理链验证 ｜ FinalJudgmentView 终局三选</text>
+  <text x="428" y="264" class="box-text">EndingView 双结局、判定依据与统计</text>
+
+  <rect x="990" y="146" width="230" height="134" rx="12" fill="#FFFFFF" stroke="#4C7FB3" stroke-width="1.6"/>
+  <text x="1008" y="174" class="box-title">components/ 浮层</text>
+  <text x="1008" y="198" class="box-text">EventSheet 事件弹层</text>
+  <text x="1008" y="220" class="box-text">（底部 move 过渡）</text>
+  <text x="1008" y="242" class="box-text">ClueToast 线索获得浮层</text>
+  <text x="1008" y="264" class="box-text">common/Theme 主题度量</text>
+
+  <rect x="1240" y="146" width="180" height="134" rx="12" fill="#FFF8E8" stroke="#C99A3C" stroke-width="1.6"/>
+  <text x="1258" y="174" class="box-title">本人负责范围</text>
+  <text x="1258" y="198" class="box-text">全部 5 个层次</text>
+  <text x="1258" y="220" class="box-text">无团队分工</text>
+  <text x="1258" y="242" class="box-text">独立设计与集成</text>
+  <text x="1258" y="264" class="box-text">需求/编码/测试/文档</text>
+
+  <!-- 业务层 -->
+  <rect x="40" y="330" width="1400" height="142" rx="16" fill="#EEF8F1" stroke="#A9D3B5" stroke-width="1.5"/>
+  <text x="60" y="358" class="layer-label">业务层（纯 ArkTS，可在 Node 环境独立测试）</text>
+  <rect x="60" y="372" width="660" height="82" rx="12" fill="#FFFFFF" stroke="#3E8E5A" stroke-width="1.6"/>
+  <text x="78" y="398" class="box-title">engine/CaseEngine.ets（案件推理引擎）</text>
+  <text x="78" y="420" class="box-text">解锁判断 ｜ 事件打开/恢复 ｜ 选项结算 ｜ 线索/标记/场景/警觉值变更</text>
+  <text x="78" y="442" class="box-text">verifyDeduction 顺序与线索集合校验 ｜ judge 多条件结局判定与失败原因分支</text>
+  <rect x="750" y="372" width="420" height="82" rx="12" fill="#FFFFFF" stroke="#3E8E5A" stroke-width="1.6"/>
+  <text x="768" y="398" class="box-title">data/GameContent.ets（内容包）</text>
+  <text x="768" y="420" class="box-text">3 场景 · 14 事件节点 · 6 线索 · 3 推理链</text>
+  <text x="768" y="442" class="box-text">4 嫌疑人 · 4 动机 · 2 结局 · TRUTH_CONDITIONS</text>
+  <rect x="1190" y="372" width="230" height="82" rx="12" fill="#FFFFFF" stroke="#3E8E5A" stroke-width="1.6"/>
+  <text x="1208" y="398" class="box-title">核心业务规则</text>
+  <text x="1208" y="420" class="box-text">打草惊蛇 0–3 毁磁带</text>
+  <text x="1208" y="442" class="box-text">林晚调解恢复周启线</text>
+
+  <!-- 模型层 -->
+  <rect x="40" y="496" width="1400" height="120" rx="16" fill="#F5F0FB" stroke="#C9B5E4" stroke-width="1.5"/>
+  <text x="60" y="524" class="layer-label">领域模型层（model/，仅依赖基础类型，可 JSON 序列化）</text>
+  <rect x="60" y="538" width="420" height="64" rx="12" fill="#FFFFFF" stroke="#7C5BB0" stroke-width="1.6"/>
+  <text x="78" y="564" class="box-title">ContentModels.ets</text>
+  <text x="78" y="586" class="box-text">SceneDef / ClueDef / EventNodeDef 等 7 类定义</text>
+  <rect x="500" y="538" width="420" height="64" rx="12" fill="#FFFFFF" stroke="#7C5BB0" stroke-width="1.6"/>
+  <text x="518" y="564" class="box-title">GameState.ets</text>
+  <text x="518" y="586" class="box-text">GameState / LogEntry / ActionError 等 4 类</text>
+  <rect x="940" y="538" width="480" height="64" rx="12" fill="#FFFFFF" stroke="#7C5BB0" stroke-width="1.6"/>
+  <text x="958" y="564" class="box-title">GameViews.ets</text>
+  <text x="958" y="586" class="box-text">EventView / ClueView / DeductionView / JudgeResult 等</text>
+
+  <!-- 持久化层 -->
+  <rect x="40" y="640" width="1400" height="164" rx="16" fill="#FDF1EC" stroke="#E6BBA8" stroke-width="1.5"/>
+  <text x="60" y="668" class="layer-label">持久化层（service/，接口与实现分离，异常不外抛到 UI）</text>
+  <rect x="60" y="684" width="300" height="104" rx="12" fill="#FFFFFF" stroke="#C0603A" stroke-width="1.6"/>
+  <text x="78" y="710" class="box-title">SaveRepository（单例）</text>
+  <text x="78" y="732" class="box-text">load / save / clear / bind</text>
+  <text x="78" y="754" class="box-text">统一返回 empty / ok / corrupted</text>
+  <text x="78" y="776" class="box-text">初始化失败 bindMemory 降级</text>
+
+  <rect x="390" y="684" width="300" height="104" rx="12" fill="#FFFFFF" stroke="#C0603A" stroke-width="1.6"/>
+  <text x="408" y="710" class="box-title">SaveCodec（编解码与校验）</text>
+  <text x="408" y="732" class="box-text">SaveEnvelope：版本 / 时间 / 校验和</text>
+  <text x="408" y="754" class="box-text">FNV-1a 32 位校验 + normalize 补默认值</text>
+  <text x="408" y="776" class="box-text">validateAgainstContent 内容合法性校验</text>
+
+  <rect x="720" y="684" width="250" height="104" rx="12" fill="#FFFFFF" stroke="#C0603A" stroke-width="1.6"/>
+  <text x="738" y="710" class="box-title">SaveStore（接口）</text>
+  <text x="738" y="732" class="box-text">loadRaw / saveRaw / remove</text>
+  <text x="738" y="754" class="box-text">PreferencesSaveStore</text>
+  <text x="738" y="776" class="box-text">MemorySaveStore（测试替身）</text>
+
+  <rect x="1000" y="684" width="420" height="104" rx="12" fill="#FFFFFF" stroke="#C0603A" stroke-width="1.6"/>
+  <text x="1018" y="710" class="box-title">PreferencesSaveStore（@kit.ArkData）</text>
+  <text x="1018" y="732" class="box-text">store：mist_archive_store ｜ key：save_slot_main</text>
+  <text x="1018" y="754" class="box-text">put(value) 后立即 flush() 落盘</text>
+  <text x="1018" y="776" class="box-text">EntryAbility.onWindowStageCreate 中先绑定再加载页面</text>
+
+  <!-- 系统与测试支撑 -->
+  <rect x="40" y="832" width="1400" height="150" rx="16" fill="#F2F4F7" stroke="#C8CDD4" stroke-width="1.5"/>
+  <text x="60" y="860" class="layer-label">系统能力与测试支撑</text>
+  <rect x="60" y="876" width="300" height="86" rx="12" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.4"/>
+  <text x="78" y="902" class="box-title">@kit.AbilityKit / UIAbility</text>
+  <text x="78" y="924" class="box-text">EntryAbility 生命周期</text>
+  <text x="78" y="946" class="box-text">深色模式、页面加载、存档初始化</text>
+
+  <rect x="390" y="876" width="300" height="86" rx="12" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.4"/>
+  <text x="408" y="902" class="box-title">@kit.ArkUI</text>
+  <text x="408" y="924" class="box-text">状态装饰器、TransitionEffect</text>
+  <text x="408" y="946" class="box-text">AlertDialog、动画与自绘组件</text>
+
+  <rect x="720" y="876" width="300" height="86" rx="12" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.4"/>
+  <text x="738" y="902" class="box-title">@kit.ArkData preferences</text>
+  <text x="738" y="924" class="box-text">轻量键值存储，单槽位存档</text>
+  <text x="738" y="946" class="box-text">应用卸载时随沙箱清除</text>
+
+  <rect x="1050" y="876" width="370" height="86" rx="12" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.4"/>
+  <text x="1068" y="902" class="box-title">Hypium 自动化测试（29 条）</text>
+  <text x="1068" y="924" class="box-text">MistContent 3 ｜ MistEngine 15 ｜ MistPersistence 10</text>
+  <text x="1068" y="946" class="box-text">LocalUnit 1 ｜ Node 执行同一份 Hypium 用例</text>
+
+  <!-- 箭头 -->
+  <line x1="225" y1="300" x2="300" y2="330" class="arrow"/>
+  <text x="238" y="322" class="small">调用引擎接口 / 渲染视图数据</text>
+  <line x1="390" y1="472" x2="390" y2="496" class="arrow"/>
+  <text x="402" y="490" class="small">读写 GameState / 返回 View 对象</text>
+  <line x1="210" y1="640" x2="210" y2="620" class="arrow"/>
+  <line x1="210" y1="588" x2="210" y2="616" class="arrow"/>
+  <text x="222" y="610" class="small">快照克隆 / 反序列化恢复</text>
+  <line x1="810" y1="820" x2="900" y2="788" class="arrow"/>
+  <text x="815" y="812" class="small">实现 SaveStore</text>
+  <line x1="210" y1="820" x2="210" y2="788" class="arrow"/>
+  <text x="222" y="810" class="small">测试直接驱动引擎/编解码/仓库</text>
+</svg>
